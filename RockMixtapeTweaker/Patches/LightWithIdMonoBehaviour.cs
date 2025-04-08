@@ -1,13 +1,10 @@
 ﻿using HarmonyLib;
-using IPA.Utilities;
 
 namespace RockMixtapeTweaker.Patches;
 
 [HarmonyPatch(typeof(LightWithIdMonoBehaviour), "OnEnable")]
 internal static class LightWithIdMonoBehaviour_OnEnable
 {
-    private static readonly FieldAccessor<SpriteLightWithId, float>.Accessor kIntensityAccessor = FieldAccessor<SpriteLightWithId, float>.GetAccessor("_intensity");
-
     public static void Prefix(LightWithIdMonoBehaviour __instance)
     {
         if (__instance is not SpriteLightWithId spriteLight || __instance.name != "GuitarDot")
@@ -23,6 +20,6 @@ internal static class LightWithIdMonoBehaviour_OnEnable
             return;
         }
 
-        kIntensityAccessor(ref spriteLight) = intensity;
+        spriteLight._intensity = intensity;
     }
 }

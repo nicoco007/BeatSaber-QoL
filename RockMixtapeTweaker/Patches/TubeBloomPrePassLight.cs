@@ -1,13 +1,10 @@
 ﻿using HarmonyLib;
-using IPA.Utilities;
 
 namespace RockMixtapeTweaker.Patches;
 
 [HarmonyPatch(typeof(TubeBloomPrePassLight), "OnEnable")]
 internal static class TubeBloomPrePassLight_OnEnable
 {
-    private static readonly FieldAccessor<TubeBloomPrePassLight, float>.Accessor kColorAlphaMultiplierAccessor = FieldAccessor<TubeBloomPrePassLight, float>.GetAccessor("_colorAlphaMultiplier");
-
     public static void Prefix(TubeBloomPrePassLight __instance)
     {
         if (__instance.name == "GuitarFret")
@@ -32,7 +29,7 @@ internal static class TubeBloomPrePassLight_OnEnable
         }
 
         light.bloomFogIntensityMultiplier = bloomFogIntensityMultiplier * intensity;
-        kColorAlphaMultiplierAccessor(ref light) = colorAlphaMultiplier * intensity;
+        light._colorAlphaMultiplier = colorAlphaMultiplier * intensity;
         light.MarkDirty();
     }
 }

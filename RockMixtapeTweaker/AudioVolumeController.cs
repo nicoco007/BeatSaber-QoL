@@ -15,7 +15,7 @@ namespace RockMixtapeTweaker
 
         public void Initialize()
         {
-            IBeatmapLevel level = _gameplayCoreSceneSetupData.difficultyBeatmap.level;
+            BeatmapLevel level = _gameplayCoreSceneSetupData.beatmapLevel;
             float volume = _perceivedLoudnessPerLevelModel.GetLoudnessCorrectionByLevelId(level.levelID);
             Plugin.log.Notice($"Overriding volume: set to {volume}");
             _audioManager.musicVolume = volume;
