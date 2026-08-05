@@ -5,7 +5,7 @@
   "author": "nicoco007",
   "version": "1.0.0",
   "description": "Minor fixes related to the Rock Mixtape environment.",
-  "gameVersion": "1.34.5",
+  "gameVersion": "1.44.3",
   "dependsOn": {
     "BSIPA": "^4.3.0",
     "SiraUtil": "^3.0.0"

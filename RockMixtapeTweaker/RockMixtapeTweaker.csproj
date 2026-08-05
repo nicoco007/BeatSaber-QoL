@@ -6,7 +6,7 @@
     <LangVersion>12</LangVersion>
     <Nullable>enable</Nullable>
     <WarningsAsErrors>nullable</WarningsAsErrors>
-    <Copyright>Copyright © nicoco007 2022</Copyright>
+    <Copyright>Copyright © nicoco007 2022-2026</Copyright>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
   </PropertyGroup>
 
@@ -23,6 +23,10 @@
   <ItemGroup>
     <Reference Include="0Harmony">
       <HintPath>$(BeatSaberDir)\Libs\0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="BeatSaber.Audio.Common">
+      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\BeatSaber.Audio.Common.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="DataModels">
