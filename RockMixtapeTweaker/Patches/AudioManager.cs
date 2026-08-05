@@ -3,8 +3,8 @@ using HarmonyLib;
 
 namespace RockMixtapeTweaker.Patches;
 
-[HarmonyPatch(typeof(AudioManagerSO), nameof(AudioManagerSO.musicVolume), MethodType.Setter)]
-internal static class AudioManagerSO_musicVolume
+[HarmonyPatch(typeof(AudioManager), nameof(AudioManager.musicVolume), MethodType.Setter)]
+internal static class AudioManager_musicVolume
 {
     public static void Postfix(float value)
     {

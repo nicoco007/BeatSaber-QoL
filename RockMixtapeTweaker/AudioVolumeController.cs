@@ -11,7 +11,7 @@ namespace RockMixtapeTweaker
         private readonly PerceivedLoudnessPerLevelModel _perceivedLoudnessPerLevelModel = null!;
 
         [Inject]
-        private readonly AudioManagerSO _audioManager = null!;
+        private readonly AudioManager _audioManager = null!;
 
         public void Initialize()
         {
