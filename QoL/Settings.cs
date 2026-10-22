@@ -2,7 +2,7 @@
 
 [assembly: InternalsVisibleTo(IPA.Config.Stores.GeneratedStore.AssemblyVisibilityTarget)]
 
-namespace RockMixtapeTweaker;
+namespace QoL;
 
 internal class Settings
 {

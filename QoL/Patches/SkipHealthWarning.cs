@@ -1,7 +1,7 @@
 ﻿using BeatSaber.Destinations;
 using HarmonyLib;
 
-namespace RockMixtapeTweaker.Patches;
+namespace QoL.Patches;
 
 [HarmonyPatch]
 internal class SkipHealthWarning

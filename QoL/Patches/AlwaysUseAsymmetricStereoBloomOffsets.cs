@@ -4,7 +4,7 @@ using System.Reflection.Emit;
 using BeatSaber.Init;
 using HarmonyLib;
 
-namespace RockMixtapeTweaker.Patches;
+namespace QoL.Patches;
 
 [HarmonyPatch(typeof(BeatSaberInit), "PreInitializeAsync")]
 internal class AlwaysUseAsymmetricStereoBloomOffsets

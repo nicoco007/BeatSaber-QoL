@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace RockMixtapeTweaker.Patches;
+namespace QoL.Patches;
 
 [HarmonyPatch(typeof(TubeBloomPrePassLight), "OnEnable")]
 internal static class TubeBloomPrePassLight_OnEnable

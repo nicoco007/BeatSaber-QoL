@@ -3,7 +3,7 @@ using System.Reflection.Emit;
 using HarmonyLib;
 using UnityEngine;
 
-namespace RockMixtapeTweaker.Patches;
+namespace QoL.Patches;
 
 /// <summary>
 /// Patch <see cref="PerceivedLoudnessPerLevelModel.GetLoudnessCorrectionByLevelId"/> so it allows loudness correction up to 10 from the default 0.

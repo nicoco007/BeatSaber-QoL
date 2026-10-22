@@ -1,10 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/bsmg/BSIPA-MetadataFileSchema/master/Schema.json",
-  "id": "RockMixtapeTweaker",
-  "name": "RockMixtapeTweaker",
+  "id": "QoL",
+  "name": "QoL",
   "author": "nicoco007",
   "version": "1.0.0",
-  "description": "Minor fixes related to the Rock Mixtape environment.",
+  "description": "Various quality-of-life adjustments.",
   "gameVersion": "1.44.3",
   "dependsOn": {
     "BSIPA": "^4.3.0",

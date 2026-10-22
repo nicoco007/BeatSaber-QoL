@@ -1,6 +1,6 @@
 ﻿using Zenject;
 
-namespace RockMixtapeTweaker
+namespace QoL
 {
     internal class AudioVolumeController : IInitializable
     {

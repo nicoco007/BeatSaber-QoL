@@ -6,7 +6,7 @@ using IPA.Logging;
 using SiraUtil.Zenject;
 using Zenject;
 
-namespace RockMixtapeTweaker;
+namespace QoL;
 
 [Plugin(RuntimeOptions.DynamicInit)]
 public class Plugin
@@ -14,7 +14,7 @@ public class Plugin
     internal static Settings settings = null!;
     internal static Logger log = null!;
 
-    private readonly Harmony _harmony = new("com.nicoco007.rock-mixtape-improver");
+    private readonly Harmony _harmony = new("com.nicoco007.qol");
 
     [Init]
     public Plugin(Config config, Logger logger, Zenjector zenjector)
@@ -31,7 +31,7 @@ public class Plugin
     [OnEnable]
     public void OnEnable()
     {
-        log.Info($"{nameof(RockMixtapeTweaker)} enabled.");
+        log.Info($"{nameof(QoL)} enabled.");
         _harmony.PatchAll();
     }
 
@@ -39,6 +39,6 @@ public class Plugin
     public void OnDisable()
     {
         _harmony.UnpatchSelf();
-        log.Info($"{nameof(RockMixtapeTweaker)} disabled.");
+        log.Info($"{nameof(QoL)} disabled.");
     }
 }

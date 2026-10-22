@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace RockMixtapeTweaker.Patches;
+namespace QoL.Patches;
 
 [HarmonyPatch(typeof(LightWithIdMonoBehaviour), "OnEnable")]
 internal static class LightWithIdMonoBehaviour_OnEnable

@@ -1,7 +1,7 @@
 ﻿#if DEBUG
 using HarmonyLib;
 
-namespace RockMixtapeTweaker.Patches;
+namespace QoL.Patches;
 
 [HarmonyPatch(typeof(AudioManager), nameof(AudioManager.musicVolume), MethodType.Setter)]
 internal static class AudioManager_musicVolume

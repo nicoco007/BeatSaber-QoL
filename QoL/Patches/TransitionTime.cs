@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace RockMixtapeTweaker.Patches;
+namespace QoL.Patches;
 
 [HarmonyPatch]
 internal class TransitionTime
