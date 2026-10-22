@@ -8,6 +8,7 @@ using Zenject;
 
 namespace QoL;
 
+/// <inheritdoc/>
 [Plugin(RuntimeOptions.DynamicInit)]
 public class Plugin
 {
@@ -16,6 +17,7 @@ public class Plugin
 
     private readonly Harmony _harmony = new("com.nicoco007.qol");
 
+    /// <inheritdoc/>
     [Init]
     public Plugin(Config config, Logger logger, Zenjector zenjector)
     {
@@ -28,6 +30,7 @@ public class Plugin
         });
     }
 
+    /// <inheritdoc/>
     [OnEnable]
     public void OnEnable()
     {
@@ -35,6 +38,7 @@ public class Plugin
         _harmony.PatchAll();
     }
 
+    /// <inheritdoc/>
     [OnDisable]
     public void OnDisable()
     {
