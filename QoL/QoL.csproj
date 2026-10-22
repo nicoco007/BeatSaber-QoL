@@ -29,10 +29,12 @@
     <Reference Include="BeatSaber.Audio.Common" />
     <Reference Include="BeatSaber.Destinations" />
     <Reference Include="BeatSaber.Init" />
+    <Reference Include="BeatSaber.ViewSystem" />
     <Reference Include="BGLib.AppFlow" />
     <Reference Include="BGLib.DotnetExtension" />
-    <Reference Include="DataModels" />
+    <Reference Include="DataModels" Publicize="True" />
     <Reference Include="GameInit" Publicize="True" />
+    <Reference Include="HMUI" />
     <Reference Include="IPA.Loader" />
     <Reference Include="Main" Publicize="True" />
     <Reference Include="HMRendering" Publicize="True" />

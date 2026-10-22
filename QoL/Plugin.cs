@@ -3,6 +3,8 @@ using IPA;
 using IPA.Config;
 using IPA.Config.Stores;
 using IPA.Logging;
+using QoL.Patches;
+using SiraUtil.Affinity;
 using SiraUtil.Zenject;
 using Zenject;
 
@@ -23,6 +25,14 @@ public class Plugin
     {
         settings = config.Generated<Settings>();
         log = logger;
+
+        zenjector.UseLogger(logger);
+
+        zenjector.Install(Location.App, container =>
+        {
+            container.Bind<Settings>().FromInstance(settings);
+            container.Bind<IAffinity>().To<ReselectPreviousLevel>().AsSingle().NonLazy();
+        });
 
         zenjector.Install<GameplayCoreInstaller>(container =>
         {
