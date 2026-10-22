@@ -1,24 +1,31 @@
-﻿using Zenject;
+﻿using IPA.Logging;
+using Zenject;
 
-namespace QoL
+namespace QoL;
+
+internal class AudioVolumeController : IInitializable
 {
-    internal class AudioVolumeController : IInitializable
+    private readonly GameplayCoreSceneSetupData _gameplayCoreSceneSetupData;
+
+    private readonly PerceivedLoudnessPerLevelModel _perceivedLoudnessPerLevelModel;
+
+    private readonly AudioManager _audioManager;
+
+    private readonly Logger _logger;
+
+    internal AudioVolumeController(GameplayCoreSceneSetupData gameplayCoreSceneSetupData, PerceivedLoudnessPerLevelModel perceivedLoudnessPerLevelModel, AudioManager audioManager, Logger logger)
     {
-        [Inject]
-        private readonly GameplayCoreSceneSetupData _gameplayCoreSceneSetupData = null!;
+        _gameplayCoreSceneSetupData = gameplayCoreSceneSetupData;
+        _perceivedLoudnessPerLevelModel = perceivedLoudnessPerLevelModel;
+        _audioManager = audioManager;
+        _logger = logger;
+    }
 
-        [Inject]
-        private readonly PerceivedLoudnessPerLevelModel _perceivedLoudnessPerLevelModel = null!;
-
-        [Inject]
-        private readonly AudioManager _audioManager = null!;
-
-        public void Initialize()
-        {
-            BeatmapLevel level = _gameplayCoreSceneSetupData.beatmapLevel;
-            float volume = _perceivedLoudnessPerLevelModel.GetLoudnessCorrectionByLevelId(level.levelID);
-            Plugin.log.Notice($"Overriding volume: set to {volume}");
-            _audioManager.musicVolume = volume;
-        }
+    public void Initialize()
+    {
+        BeatmapLevel level = _gameplayCoreSceneSetupData.beatmapLevel;
+        float volume = _perceivedLoudnessPerLevelModel.GetLoudnessCorrectionByLevelId(level.levelID);
+        _logger.Notice($"Overriding volume: set to {volume}");
+        _audioManager.musicVolume = volume;
     }
 }

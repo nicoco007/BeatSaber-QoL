@@ -1,14 +1,23 @@
 ﻿#if DEBUG
-using HarmonyLib;
+using IPA.Logging;
+using SiraUtil.Affinity;
 
 namespace QoL.Patches;
 
-[HarmonyPatch(typeof(AudioManager), nameof(AudioManager.musicVolume), MethodType.Setter)]
-internal static class AudioManager_musicVolume
+internal class LogMusicVolume : IAffinity
 {
-    public static void Postfix(float value)
+    private readonly Logger _logger;
+
+    internal LogMusicVolume(Logger logger)
     {
-        Plugin.log.Info("Music volume set to: " + value);
+        _logger = logger;
+    }
+
+    [AffinityPatch(typeof(AudioManager), nameof(AudioManager.musicVolume), AffinityMethodType.Setter)]
+    [AffinityPrefix]
+    public void Postfix(float value)
+    {
+        _logger.Info("Music volume set to: " + value);
     }
 }
 #endif // DEBUG

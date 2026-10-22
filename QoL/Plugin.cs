@@ -14,24 +14,27 @@ namespace QoL;
 [Plugin(RuntimeOptions.DynamicInit)]
 public class Plugin
 {
-    internal static Settings settings = null!;
-    internal static Logger log = null!;
-
     private readonly Harmony _harmony = new("com.nicoco007.qol");
+
+    private readonly Logger _logger;
 
     /// <inheritdoc/>
     [Init]
     public Plugin(Config config, Logger logger, Zenjector zenjector)
     {
-        settings = config.Generated<Settings>();
-        log = logger;
+        _logger = logger;
 
         zenjector.UseLogger(logger);
 
         zenjector.Install(Location.App, container =>
         {
-            container.Bind<Settings>().FromInstance(settings);
+            container.Bind<Settings>().FromInstance(config.Generated<Settings>());
             container.Bind<IAffinity>().To<ReselectPreviousLevel>().AsSingle().NonLazy();
+            container.Bind<IAffinity>().To<SetLightIntensities>().AsSingle().NonLazy();
+
+#if DEBUG
+            container.Bind<IAffinity>().To<LogMusicVolume>().AsSingle().NonLazy();
+#endif
         });
 
         zenjector.Install<GameplayCoreInstaller>(container =>
@@ -44,7 +47,7 @@ public class Plugin
     [OnEnable]
     public void OnEnable()
     {
-        log.Info($"{nameof(QoL)} enabled.");
+        _logger.Info($"{nameof(QoL)} enabled.");
         _harmony.PatchAll();
     }
 
@@ -53,6 +56,6 @@ public class Plugin
     public void OnDisable()
     {
         _harmony.UnpatchSelf();
-        log.Info($"{nameof(QoL)} disabled.");
+        _logger.Info($"{nameof(QoL)} disabled.");
     }
 }
