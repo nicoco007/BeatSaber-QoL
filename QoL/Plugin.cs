@@ -26,9 +26,11 @@ public class Plugin
 
         zenjector.UseLogger(logger);
 
+        Settings settings = config.Generated<Settings>();
+
         zenjector.Install(Location.App, container =>
         {
-            container.Bind<Settings>().FromInstance(config.Generated<Settings>());
+            container.Bind<Settings>().FromInstance(settings);
             container.Bind<IAffinity>().To<ReselectPreviousLevel>().AsSingle().NonLazy();
             container.Bind<IAffinity>().To<SetLightIntensities>().AsSingle().NonLazy();
 
