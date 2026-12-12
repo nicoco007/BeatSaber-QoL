@@ -1,2 +1,2 @@
-# Rock Mixtape Tweaker
-Minor tweaks related to the Rock Mixtape environment.
+# Quality of Life
+A collection of little tweaks for my personal use.
